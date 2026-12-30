@@ -21,6 +21,10 @@ LINE = (
     "clearly celebrating."
 )
 
+# Precision guard: tighter than the 280-char gate, so the gag stays one
+# breathless aside. Named here so the limit is easy to audit in one place.
+MAX_CHARS = 160
+
 
 def check_line(line: str) -> str:
     """Validate the entry against the gate: one sentence, 1-280 chars."""
@@ -34,10 +38,12 @@ def check_line(line: str) -> str:
         raise ValueError("line must be exactly one sentence")
     if "  " in line:
         raise ValueError("line must not contain double spaces")
-    # Precision target: the whole gag, prop included, lands under 160
-    # characters so it reads as one breathless smug aside, not a speech.
-    if len(line) > 160:
-        raise ValueError(f"line should stay under 160 characters, got {len(line)}")
+    # Precision target: the whole gag, prop included, lands under
+    # MAX_CHARS so it reads as one breathless smug aside, not a speech.
+    if len(line) > MAX_CHARS:
+        raise ValueError(
+            f"line should stay under {MAX_CHARS} characters, got {len(line)}"
+        )
     return line
 
 
